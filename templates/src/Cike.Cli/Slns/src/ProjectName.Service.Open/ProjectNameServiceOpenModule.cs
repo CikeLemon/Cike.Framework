@@ -12,10 +12,8 @@ public class ProjectNameServiceOpenModule : CikeModule
 
         context.Services.AddCikeSwagger("ProjectName", options =>
         {
-            options.SupportNonNullableReferenceTypes();
-            //options.DocumentFilter<PolymorphismDocumentFilter<MessagePlatformBaseJsonConfig, MessagePlatformType>>();
+            options.MapType<long>(() => new OpenApiSchema { Type = "string", Format = "int64" });
         });
-        context.Services.AddValidatorsFromAssembly(typeof(ProjectNameApplicationModule).Assembly);
         await base.ConfigureServicesAsync(context);
     }
 
@@ -26,9 +24,6 @@ public class ProjectNameServiceOpenModule : CikeModule
 #if DEBUG
         app.UseCikeSwaggerUI("ProjectName");
 #endif
-
-        //routeBuilder.MapHub<ChatHub>("/chathub");
-        //var jsonOptions = context.ServiceProvider.GetRequiredService<IOptions<JsonOptions>>().Value;
         await base.InitializeAsync(context);
     }
 }
